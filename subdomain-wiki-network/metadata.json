@@ -1,0 +1,6 @@
+{
+  "name": "Subdomain Wiki Network",
+  "description": "A collaborative wiki hosting platform where users can provision their own custom subdomain wikis, which only they can edit and manage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

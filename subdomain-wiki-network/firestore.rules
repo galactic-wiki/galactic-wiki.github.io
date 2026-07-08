@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if user is logged in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Check if user is the owner of the wiki
+    function isWikiOwner(wikiId) {
+      return isSignedIn() && 
+        (get(/databases/$(database)/documents/wikis/$(wikiId)).data.ownerId == request.auth.uid);
+    }
+
+    // Wikis collection
+    match /wikis/{wikiId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      
+      // Pages subcollection
+      match /pages/{pageId} {
+        allow read: if true;
+        allow create: if isSignedIn() && 
+          (get(/databases/$(database)/documents/wikis/$(wikiId)).data.ownerId == request.auth.uid ||
+           request.resource.data.lastEditedBy == request.auth.uid);
+        allow update, delete: if isWikiOwner(wikiId);
+      }
+    }
+  }
+}

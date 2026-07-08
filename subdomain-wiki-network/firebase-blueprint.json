@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Wiki": {
+      "title": "Wiki",
+      "description": "A subdomain wiki instance",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The subdomain/slug of the wiki" },
+        "ownerId": { "type": "string", "description": "UID of the owner" },
+        "ownerEmail": { "type": "string", "description": "Email of the owner" },
+        "title": { "type": "string", "description": "Title of the wiki" },
+        "description": { "type": "string", "description": "Short description of the wiki" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["id", "ownerId", "title", "createdAt"]
+    },
+    "Page": {
+      "title": "Page",
+      "description": "A markdown page in a wiki",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The slug of the page, unique within the wiki" },
+        "wikiId": { "type": "string", "description": "The subdomain/slug of the parent wiki" },
+        "title": { "type": "string", "description": "Title of the page" },
+        "content": { "type": "string", "description": "Markdown content of the page" },
+        "lastEditedBy": { "type": "string", "description": "UID of the user who last edited" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" }
+      },
+      "required": ["id", "wikiId", "title", "content", "lastEditedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/wikis/{wikiId}": {
+      "schema": "Wiki",
+      "description": "Wiki configuration and ownership"
+    },
+    "/wikis/{wikiId}/pages/{pageId}": {
+      "schema": "Page",
+      "description": "Pages inside a specific wiki"
+    }
+  }
+}
